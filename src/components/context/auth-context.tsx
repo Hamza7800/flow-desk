@@ -1,15 +1,16 @@
 "use client";
-import { getAuthenticatedUser } from "@/server-actions/users";
+import {
+  clearServerCache,
+  getAuthenticatedUser,
+} from "@/server-actions/users";
 import { authClient } from "@/server/better-auth/client";
 import { Card } from "@heroui/react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type { User } from "better-auth";
-import { useRouter } from "next/navigation";
 import { createContext, useContext } from "react";
 import type { ReactNode } from "react";
 import { LinkButton } from "@/components/link-button";
 import WorkspaceLayoutSkeleton from "@/components/skeletons/workspace-layout-skeleton";
-import { appCache } from "@/lib/cache";
 
 type AuthContextType = {
   logout: () => void;
@@ -19,7 +20,6 @@ type AuthContextType = {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 const AuthProvider = ({ children }: { children: ReactNode }) => {
-  const router = useRouter();
   const queryClient = useQueryClient();
 
   const {
@@ -41,10 +41,13 @@ const AuthProvider = ({ children }: { children: ReactNode }) => {
   });
 
   const logout = async () => {
-    await authClient.signOut();
-    queryClient.resetQueries();
-    await appCache.clear();
-    router.replace("/sign-in");
+    try {
+      await authClient.signOut();
+      await clearServerCache();
+    } finally {
+      queryClient.clear();
+      window.location.replace("/sign-in");
+    }
   };
 
   if (isPending) {
