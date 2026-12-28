@@ -12,7 +12,7 @@ pipeline{
     }
     stages{
         stage("Bump version"){
-             steps {
+            steps {
               script {
                 sh '''
                   docker run --rm -i -e BUMP node:24.13.0-slim sh -c '
@@ -48,7 +48,7 @@ pipeline{
                   --label org.opencontainers.image.version="$VERSION" \
                   --label org.opencontainers.image.revision="$(git rev-parse HEAD)" \
                   -t "$IMAGE:$VERSION" .
-               '''
+              '''
             }
           }
           post{
