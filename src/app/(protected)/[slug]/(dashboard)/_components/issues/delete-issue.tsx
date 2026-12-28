@@ -1,7 +1,7 @@
 import { ConfirmModal } from "@/components/confirm-modal";
 import { useDeleteIssue } from "@/hooks/use-issues";
 import { Button } from "@heroui/react";
-import { useParams, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 
 const DeleteIssue = ({
   issueId,
@@ -12,10 +12,7 @@ const DeleteIssue = ({
   projectId: string;
   issueId: string;
 }) => {
-  const { slug } = useParams<{ slug: string }>();
-
   const router = useRouter();
-
   const { mutate, isPending } = useDeleteIssue(teamId, projectId);
 
   return (
@@ -23,18 +20,22 @@ const DeleteIssue = ({
       title="Delete Issue Permanently"
       description="This action will delete your issue and all related data."
       confirmText="Delete Issue"
+      destructive
       isLoading={isPending}
       onConfirm={(close) => {
         mutate(issueId, {
           onSuccess: () => {
             close();
-            // router.push(`/${slug}/my-issues/assigned`);
             router.back();
           },
         });
       }}
       trigger={
-        <Button fullWidth variant="danger-soft">
+        <Button
+          fullWidth
+          variant="outline"
+          className="h-9 rounded-[6px] border border-[#e5484d]/30 bg-[#e5484d]/10 text-[13px] font-medium text-[#ff6b6f] transition-colors hover:border-[#e5484d]/50 hover:bg-[#e5484d]/18"
+        >
           Delete Issue
         </Button>
       }

@@ -12,14 +12,12 @@ const CreateProjectButton = ({ text }: { text?: string }) => {
   return (
     <>
       <Button
-        variant="outline"
         size="sm"
-        // className={"h-full"}
-        // isIconOnly
+        className="h-8 gap-1.5 rounded-[6px] bg-[#ededed] px-3 text-xs font-medium text-[#090909] transition-colors hover:bg-white"
         onPress={() => setIsOpen(true)}
       >
-        <PlusIcon />
-        <span>{text}</span>
+        <PlusIcon size={14} />
+        <span>{text ?? "New Project"}</span>
       </Button>
       <CreateProjectModal
         isOpen={isOpen}

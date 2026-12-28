@@ -78,14 +78,13 @@ const TeamForm = ({
         />
         <Button
           isPending={isPending}
-          variant="outline"
           type="submit"
-          className="ml-auto"
+          className="ml-auto h-9 rounded-[6px] bg-[#ededed] px-4 text-[13px] font-medium text-[#090909] transition-colors hover:bg-white"
         >
-          {({ isPending }) => (
+          {({ isPending: pending }) => (
             <>
-              {isPending ? <Spinner color="current" size="sm" /> : null}
-              {mode === "create" ? " Create" : "Update"}
+              {pending ? <Spinner color="current" size="sm" /> : null}
+              {mode === "create" ? "Create Team" : "Save Changes"}
             </>
           )}
         </Button>

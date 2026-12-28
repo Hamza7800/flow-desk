@@ -32,8 +32,12 @@ export const DisplayControls = () => {
   return (
     <div className="flex">
       <Dropdown>
-        <Button variant="ghost" size="sm">
-          <Settings2 />
+        <Button
+          variant="outline"
+          size="sm"
+          className="h-8 gap-1.5 rounded-[6px] border-[#242424] bg-[#121212] px-2.5 text-xs font-medium text-[#d4d4d4] transition-colors hover:border-[#363636] hover:bg-[#1a1a1a] hover:text-[#fafafa]"
+        >
+          <Settings2 size={14} />
           Display
         </Button>
 

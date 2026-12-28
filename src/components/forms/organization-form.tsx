@@ -142,10 +142,12 @@ const OrganizationForm = ({ mode, initialData, organizationId }: Props) => {
         />
         <Button
           isPending={isPending}
-          variant={mode === "create" ? "primary" : "outline"}
           type="submit"
           fullWidth={mode === "create"}
-          className={cn(mode === "edit" && "ml-auto")}
+          className={cn(
+            "h-9 rounded-[6px] bg-[#ededed] px-4 text-[13px] font-medium text-[#090909] transition-colors hover:bg-white",
+            mode === "edit" && "ml-auto",
+          )}
         >
           {({ isPending: pending }) => (
             <>

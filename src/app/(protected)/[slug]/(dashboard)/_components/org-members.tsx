@@ -116,11 +116,11 @@ export default function OrgMembers() {
             </div>
             <PermissionGate permission="canInviteMembers">
               <Button
-                variant="outline"
                 size="sm"
+                className="h-8 gap-1.5 rounded-[6px] bg-[#ededed] px-3 text-xs font-medium text-[#090909] transition-colors hover:bg-white"
                 onPress={() => setIsInviteModalOpen(true)}
               >
-                <UserPlus size={14} className="mr-1" />
+                <UserPlus size={14} />
                 Invite
               </Button>
             </PermissionGate>

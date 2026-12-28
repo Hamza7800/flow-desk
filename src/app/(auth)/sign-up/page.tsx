@@ -162,7 +162,12 @@ const SignUpUser = () => {
             />
 
             <div className="mt-1">
-              <Button isPending={isSubmitting} type="submit" fullWidth>
+              <Button
+                isPending={isSubmitting}
+                type="submit"
+                fullWidth
+                className="h-9 rounded-[6px] bg-[#ededed] text-[13px] font-medium text-[#090909] transition-colors hover:bg-white"
+              >
                 {({ isPending }) => (
                   <span className="flex items-center justify-center gap-2">
                     {isPending && <Spinner color="current" size="sm" />}

@@ -10,22 +10,17 @@ import {
   Description,
   Label,
 } from "@heroui/react";
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import InviteMembers from "@/app/(protected)/[slug]/(settings)/_components/invite-members";
 
 const AddMembers = ({ teamId }: { teamId: string }) => {
-  const { data: teamMembers, isPending } = useTeamMembers(teamId);
+  const { data: teamMembers } = useTeamMembers(teamId);
   const addMember = useAddMemberToTeam(teamId);
   const { org } = useOrganizationContext();
   const [isPopoverOpen, setIsPopoverOpen] = useState(false);
   const [isInviteModalOpen, setIsInviteModalOpen] = useState(false);
 
   const [selectedKeys, setSelectedKeys] = useState<Selection>(new Set([]));
-
-  const selectedMember = useMemo(() => {
-    const firstKey = Array.from(selectedKeys)[0];
-    return org?.members?.find((m) => m.user.id === firstKey);
-  }, [selectedKeys, org]);
 
   const teamUserIds = new Set(teamMembers?.map((m) => m.userId));
   const membersNotInTeam =
@@ -57,13 +52,18 @@ const AddMembers = ({ teamId }: { teamId: string }) => {
     <div className="flex items-center justify-end">
       <Popover isOpen={isPopoverOpen} onOpenChange={setIsPopoverOpen}>
         <Popover.Trigger>
-          <Button variant="outline">Add Members</Button>
+          <Button
+            size="sm"
+            className="h-8 rounded-[6px] bg-[#ededed] px-3 text-xs font-medium text-[#090909] transition-colors hover:bg-white"
+          >
+            Add Members
+          </Button>
         </Popover.Trigger>
         <Popover.Content
           placement="bottom right"
-          className="w-[280px] overflow-hidden border border-zinc-800 bg-zinc-950 p-0 shadow-xl"
+          className="w-[280px] overflow-hidden rounded-[8px] border border-[#242424] bg-[#111111] p-0 shadow-xl"
         >
-          <Popover.Dialog className={"p-0"}>
+          <Popover.Dialog className="p-0">
             {membersNotInTeam.length ? (
               <ListBox
                 aria-label="Users"
@@ -88,7 +88,13 @@ const AddMembers = ({ teamId }: { teamId: string }) => {
                 })}
               </ListBox>
             ) : null}
-            <Button fullWidth size="sm" onPress={handleOpenInvite}>
+            <Button
+              fullWidth
+              size="sm"
+              variant="ghost"
+              className="h-9 rounded-none border-t border-[#1f1f1f] bg-[#151515] text-xs font-medium text-[#ededed] transition-colors hover:bg-[#1d1d1d]"
+              onPress={handleOpenInvite}
+            >
               Invite Members
             </Button>
           </Popover.Dialog>

@@ -28,7 +28,7 @@ const CreateIssueButton = ({ label }: { label: string }) => {
     };
 
     switch (groupBy) {
-      case "priority":
+      case "priority": {
         const foundPriority = PRIORITY_OPTIONS.find((p) => p.label === label)
           ?.key as Priority;
 
@@ -36,28 +36,43 @@ const CreateIssueButton = ({ label }: { label: string }) => {
           ...baseDefaults,
           priority: foundPriority ?? baseDefaults.priority,
         };
-      case "status":
+      }
+      case "status": {
         const foundStatus = STATUS_OPTIONS.find((s) => s.label === label)
           ?.key as Status;
         return {
           ...baseDefaults,
           status: foundStatus ?? baseDefaults.status,
         };
+      }
       default:
         return baseDefaults;
     }
   };
 
+  const isHeaderButton = !label;
+
   return (
     <>
-      <Button
-        variant="outline"
-        className={"h-full"}
-        isIconOnly
-        onPress={() => setIsOpen(true)}
-      >
-        <PlusIcon />
-      </Button>
+      {isHeaderButton ? (
+        <Button
+          size="sm"
+          className="h-8 gap-1.5 rounded-[6px] bg-[#ededed] px-3 text-xs font-medium text-[#090909] transition-colors hover:bg-white"
+          onPress={() => setIsOpen(true)}
+        >
+          <PlusIcon size={14} />
+          <span>New Issue</span>
+        </Button>
+      ) : (
+        <Button
+          variant="ghost"
+          isIconOnly
+          className="h-6 w-6 min-w-6 rounded-[5px] border border-[#242424] bg-[#141414] p-0 text-[#8f8f8f] transition-colors hover:border-[#363636] hover:bg-[#1c1c1c] hover:text-[#fafafa]"
+          onPress={() => setIsOpen(true)}
+        >
+          <PlusIcon size={13} />
+        </Button>
+      )}
       <CreateIssueModal
         isOpen={isOpen}
         onOpenChange={setIsOpen}

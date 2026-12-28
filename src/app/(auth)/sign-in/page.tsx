@@ -162,7 +162,12 @@ const SignUser = () => {
             />
 
             <div className="mt-1 flex flex-col gap-2.5">
-              <Button isPending={isSubmitting} type="submit" fullWidth>
+              <Button
+                isPending={isSubmitting}
+                type="submit"
+                fullWidth
+                className="h-9 rounded-[6px] bg-[#ededed] text-[13px] font-medium text-[#090909] transition-colors hover:bg-white"
+              >
                 {({ isPending }) => (
                   <span className="flex items-center justify-center gap-2">
                     {isPending && <Spinner color="current" size="sm" />}
@@ -175,6 +180,7 @@ const SignUser = () => {
                 isPending={isSubmitting}
                 onClick={handleDemoLogin}
                 fullWidth
+                className="h-9 rounded-[6px] border-[#262626] bg-[#141414] text-[13px] font-medium text-[#ededed] transition-colors hover:border-[#383838] hover:bg-[#1c1c1c]"
               >
                 {({ isPending }) => (
                   <span className="flex items-center justify-center gap-2">

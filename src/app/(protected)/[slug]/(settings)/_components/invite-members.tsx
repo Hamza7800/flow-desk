@@ -49,7 +49,6 @@ const InviteMembers = ({
   const onSubmit = async (values: InviteType) => {
     inviteMutation.mutate(values, {
       onSuccess: () => {
-        // state.close();
         setOpen(false);
         form.reset();
       },
@@ -57,33 +56,24 @@ const InviteMembers = ({
   };
 
   return (
-    <Modal isOpen={isOpen} onOpenChange={(isOpen) => onOpenChange(isOpen)}>
-      {/* <Button
-        fullWidth
-        onPress={() => {
-          if (onOpenChange) {
-            onOpenChange();
-          }
-        }}
-        variant="primary"
-      >
-        Invite Members
-      </Button> */}
+    <Modal isOpen={isOpen} onOpenChange={(open) => onOpenChange(open)}>
       <Modal.Backdrop>
         <Modal.Container placement="auto">
-          <Modal.Dialog className="z-[999] sm:max-w-md">
+          <Modal.Dialog className="z-[999] rounded-[12px] border border-[#242424] bg-[#111111] sm:max-w-md">
             <Form
               onSubmit={handleSubmit(onSubmit)}
               className="flex flex-col gap-4"
             >
               <Modal.CloseTrigger />
               <Modal.Header>
-                <Modal.Icon className="bg-accent-soft text-accent-soft-foreground">
-                  <Envelope className="size-5" />
+                <Modal.Icon className="rounded-[8px] border border-[#262626] bg-[#171717] text-[#ededed]">
+                  <Envelope className="size-4" />
                 </Modal.Icon>
-                <Modal.Heading>{heading}</Modal.Heading>
+                <Modal.Heading className="tracking-[-0.02em] text-[#fafafa]">
+                  {heading}
+                </Modal.Heading>
               </Modal.Header>
-              <Modal.Body className="px-1 py-4">
+              <Modal.Body className="px-1 py-3">
                 <Controller
                   control={control}
                   name="email"
@@ -93,21 +83,33 @@ const InviteMembers = ({
                       type="email"
                       isInvalid={fieldState.invalid}
                     >
-                      <Label>Email</Label>
+                      <Label className="mb-1.5 block text-xs font-medium text-[#a1a1a1]">
+                        Email Address
+                      </Label>
                       <Input
                         variant="secondary"
-                        placeholder="john@example.com"
+                        placeholder="name@company.com"
                       />
-                      <FieldError>{fieldState.error?.message}</FieldError>
+                      <FieldError className="mt-1 text-xs text-[var(--danger)]">
+                        {fieldState.error?.message}
+                      </FieldError>
                     </TextField>
                   )}
                 />
               </Modal.Body>
-              <Modal.Footer>
-                <Button onPress={() => setOpen(false)} variant="secondary">
+              <Modal.Footer className="gap-2">
+                <Button
+                  onPress={() => setOpen(false)}
+                  variant="outline"
+                  className="h-9 rounded-[6px] border-[#262626] bg-[#141414] px-3.5 text-[13px] font-medium text-[#c4c4c4] transition-colors hover:border-[#383838] hover:bg-[#1c1c1c] hover:text-[#fafafa]"
+                >
                   Cancel
                 </Button>
-                <Button isPending={inviteMutation.isPending} type="submit">
+                <Button
+                  isPending={inviteMutation.isPending}
+                  type="submit"
+                  className="h-9 rounded-[6px] bg-[#ededed] px-4 text-[13px] font-medium text-[#090909] transition-colors hover:bg-white"
+                >
                   {({ isPending }) => (
                     <>
                       {isPending ? <Spinner color="current" size="sm" /> : null}

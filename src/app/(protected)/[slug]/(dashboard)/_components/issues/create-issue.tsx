@@ -25,8 +25,6 @@ type Props = {
   onOpenChange: (isOpen: boolean) => void;
 };
 
-// TODO: ADD LABELS and PROJECTS
-// TODO NEED TO FIX UI AND COMPONENTS
 export function CreateIssueModal({
   teamId,
   isOpen,
@@ -57,7 +55,7 @@ export function CreateIssueModal({
     if (defaultValues) {
       reset(defaultValues);
     }
-  }, [defaultValues]);
+  }, [defaultValues, reset]);
 
   const onSubmit = (data: IssueSchemaType) => {
     mutate(data, {
@@ -103,7 +101,7 @@ export function CreateIssueModal({
           )}
         />
 
-        <div className="mt-2 flex">
+        <div className="mt-2 flex flex-wrap items-center gap-1.5">
           <Controller
             control={control}
             name="status"
@@ -135,7 +133,7 @@ export function CreateIssueModal({
               <TeamMembersSelect
                 teamId={teamId}
                 mode="create"
-                value={field.value || []}
+                value={field.value ?? []}
                 onChange={field.onChange}
               />
             )}
@@ -166,20 +164,22 @@ export function CreateIssueModal({
             )}
           />
         </div>
-        <Button
-          type="submit"
-          variant="secondary"
-          isPending={isPending}
-          isDisabled={!isValid || !!errors.title?.message}
-          className="ml-auto"
-        >
-          {({ isPending }) => (
-            <>
-              {isPending ? <Spinner color="current" size="sm" /> : null}
-              Create Issue
-            </>
-          )}
-        </Button>
+
+        <div className="mt-4 flex items-center justify-end border-t border-[#1f1f1f] pt-3">
+          <Button
+            type="submit"
+            isPending={isPending}
+            isDisabled={!isValid || !!errors.title?.message}
+            className="h-9 rounded-[6px] bg-[#ededed] px-4 text-[13px] font-medium text-[#090909] transition-colors hover:bg-white disabled:opacity-40"
+          >
+            {({ isPending: pending }) => (
+              <>
+                {pending ? <Spinner color="current" size="sm" /> : null}
+                Create Issue
+              </>
+            )}
+          </Button>
+        </div>
       </Form>
     </PopupModal>
   );

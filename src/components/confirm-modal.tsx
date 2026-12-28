@@ -28,6 +28,7 @@ type ConfirmModalProps = {
   confirmText?: string;
   cancelText?: string;
   isLoading?: boolean;
+  destructive?: boolean;
   onConfirm: (close: () => void) => void;
   trigger?: ReactNode;
 };
@@ -38,6 +39,7 @@ export const ConfirmModal = ({
   confirmText = "Confirm",
   cancelText = "Cancel",
   isLoading = false,
+  destructive = false,
   onConfirm,
   trigger,
 }: ConfirmModalProps) => {
@@ -49,7 +51,13 @@ export const ConfirmModal = ({
         {trigger ? (
           <div onClick={() => state.open()}>{trigger}</div>
         ) : (
-          <Button onPress={() => state.open()}>Open</Button>
+          <Button
+            variant="outline"
+            className="h-8 rounded-[6px] border-[#262626] bg-[#141414] text-xs font-medium text-[#ededed] hover:bg-[#1c1c1c]"
+            onPress={() => state.open()}
+          >
+            Open
+          </Button>
         )}
         <AlertDialog.Backdrop className={animationStyles.backdrop}>
           <AlertDialog.Container className={animationStyles.container}>
@@ -66,14 +74,24 @@ export const ConfirmModal = ({
                 <p className="text-sm text-[#a1a1a1]">{description}</p>
               </AlertDialog.Body>
 
-              <AlertDialog.Footer>
-                <Button slot="close" variant="tertiary" isPending={isLoading}>
+              <AlertDialog.Footer className="gap-2">
+                <Button
+                  slot="close"
+                  variant="outline"
+                  isPending={isLoading}
+                  className="h-9 rounded-[6px] border-[#262626] bg-[#141414] px-3.5 text-[13px] font-medium text-[#c4c4c4] transition-colors hover:border-[#383838] hover:bg-[#1c1c1c] hover:text-[#fafafa]"
+                >
                   {cancelText}
                 </Button>
 
                 <Button
                   isPending={isLoading}
                   onPress={() => onConfirm(state.close)}
+                  className={
+                    destructive
+                      ? "h-9 rounded-[6px] bg-[#e5484d] px-4 text-[13px] font-medium text-white transition-colors hover:bg-[#ee5b60]"
+                      : "h-9 rounded-[6px] bg-[#ededed] px-4 text-[13px] font-medium text-[#090909] transition-colors hover:bg-white"
+                  }
                 >
                   {({ isPending }) => (
                     <>

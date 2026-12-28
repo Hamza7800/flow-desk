@@ -26,18 +26,12 @@ type Props = {
 
 export function CreateProjectModal({ teamId, isOpen, onOpenChange }: Props) {
   const { org: organization } = useOrganizationContext();
-  // const [isOpen, setIsOpen] = useState(false);
   const { mutate, isPending } = useCreateProject(
     organization?.id ?? "",
     teamId,
   );
 
-  const {
-    control,
-    handleSubmit,
-    formState: { isValid, errors },
-    reset,
-  } = useForm<ProjectSchemaType>({
+  const { control, handleSubmit, reset } = useForm<ProjectSchemaType>({
     resolver: zodResolver(projectSchema),
     mode: "onChange",
     defaultValues: {
@@ -97,7 +91,7 @@ export function CreateProjectModal({ teamId, isOpen, onOpenChange }: Props) {
           )}
         />
 
-        <div className="my-2 flex gap-4">
+        <div className="my-2 flex flex-wrap items-center gap-2">
           <Controller
             control={control}
             name="status"
@@ -135,7 +129,7 @@ export function CreateProjectModal({ teamId, isOpen, onOpenChange }: Props) {
                   teamId={teamId}
                   placeholderText="Lead"
                   mode="create"
-                  value={field.value || []}
+                  value={field.value ?? []}
                   onChange={field.onChange}
                 />
               );
@@ -152,7 +146,7 @@ export function CreateProjectModal({ teamId, isOpen, onOpenChange }: Props) {
                   teamId={teamId}
                   placeholderText="Members"
                   mode="create"
-                  value={field.value || []}
+                  value={field.value ?? []}
                   onChange={field.onChange}
                 />
               );
@@ -182,7 +176,7 @@ export function CreateProjectModal({ teamId, isOpen, onOpenChange }: Props) {
           />
         </div>
 
-        <Separator />
+        <Separator className="bg-[#1f1f1f]" />
 
         <Controller
           control={control}
@@ -199,20 +193,20 @@ export function CreateProjectModal({ teamId, isOpen, onOpenChange }: Props) {
           )}
         />
 
-        <Button
-          type="submit"
-          variant="secondary"
-          isPending={isPending}
-          // isDisabled={!isValid}
-          className="ml-auto"
-        >
-          {({ isPending }) => (
-            <>
-              {isPending && <Spinner color="current" size="sm" />}
-              Create Project
-            </>
-          )}
-        </Button>
+        <div className="mt-3 flex items-center justify-end border-t border-[#1f1f1f] pt-3">
+          <Button
+            type="submit"
+            isPending={isPending}
+            className="h-9 rounded-[6px] bg-[#ededed] px-4 text-[13px] font-medium text-[#090909] transition-colors hover:bg-white disabled:opacity-40"
+          >
+            {({ isPending: pending }) => (
+              <>
+                {pending && <Spinner color="current" size="sm" />}
+                Create Project
+              </>
+            )}
+          </Button>
+        </div>
       </Form>
     </PopupModal>
   );

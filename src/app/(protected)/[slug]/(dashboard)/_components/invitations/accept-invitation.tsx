@@ -15,8 +15,8 @@ const AcceptInvitation = ({
   return (
     <ConfirmModal
       title="Accept Invitation"
-      description="Are you sure you want to accept invitation."
-      confirmText="Yes"
+      description="Are you sure you want to accept this invitation?"
+      confirmText="Accept"
       isLoading={acceptMutation.isPending}
       onConfirm={(close) => {
         acceptMutation.mutate(inviteId, {
@@ -26,14 +26,17 @@ const AcceptInvitation = ({
         });
       }}
       trigger={
-        <Button variant="outline">
+        <Button
+          size="sm"
+          className="h-8 rounded-[6px] bg-[#ededed] px-3 text-xs font-medium text-[#090909] transition-colors hover:bg-white"
+        >
           {({ isPending }) => (
             <>
               {isPending ? (
                 <Spinner color="current" size="sm" />
               ) : (
-                <div className="flex items-center gap-2">
-                  <Check />
+                <div className="flex items-center gap-1.5">
+                  <Check size={13} />
                   <span>Accept</span>
                 </div>
               )}
