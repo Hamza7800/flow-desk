@@ -7,9 +7,9 @@ import { tv } from "tailwind-variants";
 import { useRouter } from "next/navigation";
 
 const myButtonVariants = tv({
-  base: "text-md font-semibold shadow-md text-shadow-lg data-[pending=true]:opacity-40",
+  base: "text-sm font-medium tracking-[-0.01em] shadow-none transition-colors data-[pending=true]:opacity-40",
   defaultVariants: {
-    radius: "lg",
+    radius: "md",
     variant: "primary",
   },
   extend: buttonVariants,
@@ -17,18 +17,18 @@ const myButtonVariants = tv({
     radius: {
       full: "rounded-full",
       lg: "rounded-lg",
-      md: "rounded-md",
-      sm: "rounded-sm",
+      md: "rounded-[6px]",
+      sm: "rounded-[4px]",
     },
     size: {
-      lg: "h-12 px-8",
-      md: "h-11 px-6",
-      sm: "h-10 px-4",
-      xl: "h-13 px-10",
+      lg: "h-11 px-6 text-[15px]",
+      md: "h-9 px-4 text-sm",
+      sm: "h-8 px-3 text-[13px]",
+      xl: "h-12 px-8 text-base",
     },
     variant: {
       primary:
-        "text-white dark:bg-white/10 dark:text-white dark:hover:bg-white/15",
+        "bg-[#ededed] text-[#0a0a0a] hover:bg-white dark:bg-[#ededed] dark:text-[#0a0a0a] dark:hover:bg-white",
     },
   },
 });

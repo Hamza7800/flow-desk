@@ -1,8 +1,9 @@
 import { getUserListOrganizations } from "@/server-actions/organization";
 import { auth } from "@/server/better-auth";
 import { headers } from "next/headers";
+import Image from "next/image";
 import Link from "next/link";
-import { Plus, ChevronLeft } from "lucide-react";
+import { Plus } from "lucide-react";
 import OrganizationCard from "./_components/org-card";
 
 export default async function UserOrganizations() {
@@ -11,45 +12,66 @@ export default async function UserOrganizations() {
   const session = await auth.api.getSession({ headers: await headers() });
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-[#0a0a0a]">
-      {/* ── top bar ─────────────────────────────────────────────── */}
-      <div className="flex items-center justify-between px-8 py-6">
-        <div></div>
+    <div className="relative flex min-h-screen flex-col bg-[#090909]">
+      <div className="flex items-center justify-between border-b border-[#1f1f1f] px-6 py-4 sm:px-8">
+        <Link href="/" className="flex items-center gap-2.5">
+          <Image
+            width={24}
+            height={24}
+            alt="Flow Desk"
+            src="/flow-logo.png"
+            className="h-6 w-6 object-contain"
+          />
+          <span className="text-sm font-semibold tracking-[-0.02em] text-[#fafafa]">
+            Flow Desk
+          </span>
+        </Link>
+
         {session?.user?.email && (
           <div className="text-right">
-            <p className="text-xs text-zinc-600">Logged in as</p>
-            <p className="text-sm font-medium text-zinc-300">
+            <p className="font-mono text-[10px] tracking-wider text-[#666666] uppercase">
+              Signed in as
+            </p>
+            <p className="text-xs font-medium text-[#c4c4c4]">
               {session.user.email}
             </p>
           </div>
         )}
       </div>
 
-      <div className="flex flex-1 flex-col items-center justify-center px-4 pb-24">
-        <h1 className="mb-8 text-center text-[1.4rem] font-semibold text-white">
-          You have access to these workspaces
-        </h1>
+      <div className="flex flex-1 flex-col items-center justify-center px-4 pb-20">
+        <div className="mb-7 text-center">
+          <p className="font-mono text-xs font-medium tracking-[0.08em] text-[#737373] uppercase">
+            Workspaces
+          </p>
+          <h1 className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-[#fafafa]">
+            Select a workspace
+          </h1>
+          <p className="mt-1 text-sm text-[#8f8f8f]">
+            Choose an organization below to open its dashboard
+          </p>
+        </div>
 
-        <div className="w-full max-w-[560px] overflow-hidden rounded-2xl border border-zinc-800/70 bg-[#141414]">
+        <div className="w-full max-w-[520px] overflow-hidden rounded-[12px] border border-[#222222] bg-[#101010]">
           {organizations.length === 0 ? (
-            <div className="px-6 py-10 text-center text-sm text-zinc-500">
-              No workspaces found.
+            <div className="px-6 py-12 text-center text-sm text-[#737373]">
+              No workspaces found. Create your first workspace below.
             </div>
           ) : (
-            <div className="divide-y divide-zinc-800/50">
+            <div className="divide-y divide-[#1e1e1e]">
               {organizations.map((org, i) => (
                 <OrganizationCard key={org.id} org={org} index={i} />
               ))}
             </div>
           )}
 
-          <div className="border-t border-zinc-800/50 px-6 py-4">
+          <div className="border-t border-[#1e1e1e] bg-[#0c0c0c] px-5 py-3.5">
             <Link
-              href="/onboarding"
-              className="flex items-center gap-2.5 text-sm text-zinc-500 transition-colors hover:text-zinc-200"
+              href="/create-new-org"
+              className="flex items-center gap-2.5 text-sm font-medium text-[#a1a1a1] transition-colors hover:text-[#fafafa]"
             >
-              <div className="flex h-5 w-5 items-center justify-center rounded-full border border-zinc-700 transition-colors hover:border-zinc-500">
-                <Plus size={11} />
+              <div className="flex h-6 w-6 items-center justify-center rounded-[6px] border border-[#2a2a2a] bg-[#161616] transition-colors">
+                <Plus size={12} />
               </div>
               Create new workspace
             </Link>

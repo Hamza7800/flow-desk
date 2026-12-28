@@ -26,15 +26,15 @@ const CollapsibleListGroup = ({ container }: { container: IssueContainer }) => {
       >
         <Card
           variant="default"
-          className="group flex w-full flex-row items-center justify-start p-2 px-4 text-white"
+          className="group flex w-full flex-row items-center justify-start gap-2 rounded-none border-y border-[#1e1e1e] bg-[#111111] px-4 py-2 text-[#ededed]"
         >
           <span className={cn("text-sm", container.color)}>
             {container.icon}
           </span>
-          <span className="text-sm font-medium text-zinc-200">
+          <span className="text-[13px] font-medium text-[#ededed]">
             {container.label}
           </span>
-          <span className="ml-1 text-xs text-zinc-500">
+          <span className="font-mono text-xs text-[#737373]">
             {container.items.length}
           </span>
           <div className="ml-auto">

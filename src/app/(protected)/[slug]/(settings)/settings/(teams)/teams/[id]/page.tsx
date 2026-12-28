@@ -15,7 +15,7 @@ const TeamInfoPage = () => {
   const router = useRouter();
 
   if (isPending) {
-    return <LoadingState label="Loading Team" />;
+    return <LoadingState variant="settings" label="Loading Team" />;
   }
 
   if (!data && !isPending) {
@@ -36,34 +36,39 @@ const TeamInfoPage = () => {
     <div className="flex h-full min-h-0 flex-col overflow-hidden">
       <main className="scrollbar-thin mx-auto min-h-0 w-full max-w-lg flex-1 overflow-y-auto pb-20">
         <div className="px-4 py-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-lg font-semibold text-white">{data?.name}</h1>
-            </div>
-          </div>
+          <p className="font-mono text-[10px] tracking-wider text-[#666666] uppercase">
+            Team Settings
+          </p>
+          <h1 className="mt-1 text-lg font-semibold tracking-[-0.02em] text-[#fafafa]">
+            {data?.name}
+          </h1>
         </div>
 
-        <div className="px-2">
-          <Card className="p-0 px-2 pb-2">
-            <Card.Content className="pt-3">
+        <div className="space-y-4 px-2">
+          <Card className="rounded-[10px] border border-[#222222] bg-[#111111] p-4">
+            <Card.Content className="p-0">
               <TeamForm defaultValue={data?.name} mode="edit" teamId={id} />
             </Card.Content>
           </Card>
 
-          <Link className="mt-3" href={`/${slug}/settings/teams/${id}/members`}>
-            <Card className="mt-4 w-full flex-row justify-between">
+          <Link className="block" href={`/${slug}/settings/teams/${id}/members`}>
+            <Card className="w-full flex-row items-center justify-between rounded-[10px] border border-[#222222] bg-[#111111] transition-colors hover:border-[#333333] hover:bg-[#161616]">
               <Card.Header>
-                <Card.Title>Members</Card.Title>
-                <Card.Description>View Team Members</Card.Description>
+                <Card.Title className="text-sm font-medium text-[#fafafa]">
+                  Members
+                </Card.Title>
+                <Card.Description className="text-xs text-[#8f8f8f]">
+                  View and manage team members
+                </Card.Description>
               </Card.Header>
               <Card.Footer>
-                <ArrowRight />
+                <ArrowRight size={15} className="text-[#8f8f8f]" />
               </Card.Footer>
             </Card>
           </Link>
 
-          <Card className="mt-3 p-0 px-2">
-            <Card.Content className="">
+          <Card className="rounded-[10px] border border-[#222222] bg-[#111111] p-2">
+            <Card.Content className="p-0">
               <DeleteTeamCard
                 teamId={data?.id ?? ""}
                 orgId={data?.organizationId ?? ""}

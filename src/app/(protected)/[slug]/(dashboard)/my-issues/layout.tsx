@@ -1,4 +1,4 @@
-import { Chip, Separator } from "@heroui/react";
+import { Chip } from "@heroui/react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { DisplayControls } from "../_components/issues/issues-display-controls";
@@ -19,18 +19,19 @@ const MyIssuesLayout = async ({
           <DisplayControls />
         </div>
       </SiteHeader>
-      <div className="shrink-0 gap-2">
-        <div className="flex items-center justify-between p-1">
-          <div className="flex">
-            <Link href={`/${slug}/my-issues/assigned`}>
-              <Chip className="mr-2">Assigned</Chip>
-            </Link>
-            <Link href={`/${slug}/my-issues/created`}>
-              <Chip>Created</Chip>
-            </Link>
-          </div>
+      <div className="shrink-0 border-b border-[#1f1f1f] bg-[#0b0b0b] px-4 py-2">
+        <div className="flex items-center gap-2">
+          <Link href={`/${slug}/my-issues/assigned`}>
+            <Chip size="sm" className="cursor-pointer">
+              Assigned
+            </Chip>
+          </Link>
+          <Link href={`/${slug}/my-issues/created`}>
+            <Chip size="sm" className="cursor-pointer">
+              Created
+            </Chip>
+          </Link>
         </div>
-        <Separator />
       </div>
 
       <div className="flex min-h-0 flex-1">

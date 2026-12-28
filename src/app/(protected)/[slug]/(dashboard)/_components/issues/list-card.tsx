@@ -29,7 +29,7 @@ const ListCard = ({
 
   if (isPlaceholder) {
     return (
-      <Card className="group ring-surface-secondary hover:bg-surface max-h-14 min-h-14 w-fit flex-row items-center rounded bg-[#101012] px-2 ring-1">
+      <Card className="group max-h-12 min-h-12 w-fit flex-row items-center rounded-[6px] border border-[#2a2a2a] bg-[#141414] px-3">
         {displayProperties.showPriority && (
           <PrioritySelect
             onChange={(value) =>
@@ -45,7 +45,7 @@ const ListCard = ({
           />
         )}
 
-        <span className="shrink-0 text-sm text-white/70">
+        <span className="shrink-0 font-mono text-xs text-[#8f8f8f]">
           {issue.identifier}
         </span>
 
@@ -73,9 +73,9 @@ const ListCard = ({
       onClick={() =>
         router.push(`/${slug}/team/${issue.teamId}/issue/${issue.id}`)
       }
-      className="group hover:bg-surface max-h-14 min-h-14 flex-row items-center rounded bg-[#101012] px-2"
+      className="group max-h-12 min-h-12 flex-row items-center rounded-none border-b border-[#191919] bg-[#0c0c0c] px-3 transition-colors hover:bg-[#141414]"
     >
-      <div className="grid grid-cols-[40px_60px_40px_1fr] items-center gap-2">
+      <div className="grid grid-cols-[40px_64px_40px_1fr] items-center gap-2">
         {displayProperties.showPriority && (
           <PrioritySelect
             onChange={(value) =>
@@ -91,7 +91,7 @@ const ListCard = ({
           />
         )}
 
-        <span className="shrink-0 truncate text-sm text-white/70">
+        <span className="shrink-0 truncate font-mono text-xs text-[#737373]">
           {issue.identifier}
         </span>
 
@@ -110,7 +110,9 @@ const ListCard = ({
           />
         )}
 
-        <span className="min-w-0 flex-1 truncate text-sm">{issue.title}</span>
+        <span className="min-w-0 flex-1 truncate text-[13px] font-medium text-[#ededed]">
+          {issue.title}
+        </span>
       </div>
 
       <div className="ml-auto flex items-center justify-end gap-3">
@@ -145,13 +147,13 @@ const ListCard = ({
         )}
 
         {displayProperties.showCreatedAt && (
-          <div className="hidden md:block">
+          <div className="hidden font-mono text-xs text-[#737373] md:block">
             <span>{format(new Date(issue.createdAt), "MMM d")}</span>
           </div>
         )}
 
         {displayProperties.showUpdatedAt && (
-          <div className="hidden md:block">
+          <div className="hidden font-mono text-xs text-[#737373] md:block">
             <span>{format(new Date(issue.updatedAt), "MMM d")}</span>
           </div>
         )}

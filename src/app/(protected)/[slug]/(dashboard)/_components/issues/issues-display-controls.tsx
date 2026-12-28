@@ -37,10 +37,10 @@ export const DisplayControls = () => {
           Display
         </Button>
 
-        <Dropdown.Popover className="w-full max-w-[300px] overflow-hidden p-2">
-          <div className="flex">
+        <Dropdown.Popover className="w-full max-w-[280px] overflow-hidden rounded-[10px] border border-[#242424] bg-[#111111] p-2.5 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.8)]">
+          <div className="flex gap-1.5">
             <ViewChangeButton
-              icon={<LayoutList />}
+              icon={<LayoutList size={16} />}
               label="List"
               mode="list"
               currentMode={viewMode}
@@ -48,22 +48,30 @@ export const DisplayControls = () => {
             />
 
             <ViewChangeButton
-              icon={<LayoutGrid />}
+              icon={<LayoutGrid size={16} />}
               label="Board"
               mode="board"
               currentMode={viewMode}
               setMode={setViewMode}
             />
           </div>
-          <div className="pt-2">
-            <p className="mb-2 text-xs text-zinc-500">Grouping</p>
-            <div className="flex">
+          <div className="mt-3 border-t border-[#1e1e1e] pt-2.5">
+            <p className="mb-1.5 font-mono text-[10px] tracking-wider text-[#737373] uppercase">
+              Grouping
+            </p>
+            <div className="flex gap-1 rounded-[6px] border border-[#222222] bg-[#0c0c0c] p-0.5">
               {GROUPBY_OPTIONS.map((opt) => (
                 <Button
                   fullWidth
+                  size="sm"
                   key={opt.key}
                   onClick={() => setGroupBy(opt.key)}
-                  variant={groupBy === opt.key ? "danger" : "ghost"}
+                  variant={groupBy === opt.key ? "secondary" : "ghost"}
+                  className={
+                    groupBy === opt.key
+                      ? "bg-[#1e1e1e] text-[#fafafa]"
+                      : "text-[#8f8f8f] hover:text-[#ededed]"
+                  }
                 >
                   {opt.label}
                 </Button>
@@ -71,14 +79,14 @@ export const DisplayControls = () => {
             </div>
           </div>
 
-          <div>
-            <p className="mb-2 py-2 text-xs text-zinc-500">Properties</p>
-            <div className="">
+          <div className="mt-3 border-t border-[#1e1e1e] pt-2.5">
+            <p className="mb-1.5 font-mono text-[10px] tracking-wider text-[#737373] uppercase">
+              Properties
+            </p>
+            <div>
               {Object.entries(DISPLAY_PROPERTY_LABELS).map(([key, label]) => (
                 <Checkbox
-                  className={
-                    "w-full justify-between px-3 py-2 hover:bg-[#1c1c1c]"
-                  }
+                  className="w-full justify-between rounded-[5px] px-2.5 py-1.5 text-[13px] hover:bg-[#181818]"
                   key={key}
                   id={key}
                   isSelected={

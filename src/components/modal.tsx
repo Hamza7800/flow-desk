@@ -13,11 +13,13 @@ const PopupModal = ({ isOpen, onOpenChange, heading, children }: Props) => {
     <Modal isOpen={isOpen} onOpenChange={onOpenChange}>
       <Modal.Backdrop>
         <Modal.Container>
-          <Modal.Dialog className="w-[90%] max-w-[800px]">
+          <Modal.Dialog className="w-[90%] max-w-[800px] rounded-[12px] border border-[#242424] bg-[#111111]">
             <Modal.CloseTrigger />
 
             <Modal.Header>
-              <Modal.Heading>{heading}</Modal.Heading>
+              <Modal.Heading className="tracking-[-0.02em] text-[#fafafa]">
+                {heading}
+              </Modal.Heading>
             </Modal.Header>
 
             <Modal.Body className="">{children}</Modal.Body>

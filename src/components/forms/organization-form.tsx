@@ -38,7 +38,7 @@ const OrganizationForm = ({ mode, initialData, organizationId }: Props) => {
   const { handleSubmit, control, setValue, reset } =
     useForm<OrganizationSchemaType>({
       resolver: zodResolver(organizationSchema),
-      defaultValues: initialData || {
+      defaultValues: initialData ?? {
         name: "",
         slug: "",
       },
@@ -48,7 +48,7 @@ const OrganizationForm = ({ mode, initialData, organizationId }: Props) => {
     if (initialData) {
       reset(initialData);
     }
-  }, [initialData]);
+  }, [initialData, reset]);
 
   const generateSlug = (name: string) => {
     return name
@@ -68,14 +68,14 @@ const OrganizationForm = ({ mode, initialData, organizationId }: Props) => {
   };
 
   if (!session) {
-    return <LoadingState />;
+    return <LoadingState variant="form" />;
   }
 
   const isPending = updateMutation.isPending || createMutation.isPending;
 
   return (
     <div className="w-full">
-      <Form className="flex flex-col gap-8" onSubmit={handleSubmit(onSubmit)}>
+      <Form className="flex flex-col gap-6" onSubmit={handleSubmit(onSubmit)}>
         <Controller
           control={control}
           name="name"
@@ -91,16 +91,22 @@ const OrganizationForm = ({ mode, initialData, organizationId }: Props) => {
                 }
               }}
               isInvalid={fieldState.invalid}
-              className={"relative flex-row items-center justify-between"}
+              className={cn(
+                "relative",
+                mode === "edit"
+                  ? "flex-row items-center justify-between gap-4"
+                  : "flex-col gap-1.5",
+              )}
             >
-              {mode === "edit" && <Label>Name</Label>}
+              <Label className="text-xs font-medium text-[#a1a1a1]">
+                Workspace Name
+              </Label>
               <Input
                 variant="secondary"
                 className={cn(mode === "create" && "w-full")}
-                placeholder="Space"
+                placeholder="Acme Engineering"
               />
-              {/* <FieldError>{fieldState.error?.message}</FieldError> */}
-              <FieldError className={"absolute right-0 -bottom-5"}>
+              <FieldError className="mt-1 text-xs text-[var(--danger)]">
                 {fieldState.error?.message}
               </FieldError>
             </TextField>
@@ -111,17 +117,24 @@ const OrganizationForm = ({ mode, initialData, organizationId }: Props) => {
           name="slug"
           render={({ field, fieldState }) => (
             <TextField
-              className={"relative flex-row items-center justify-between"}
+              className={cn(
+                "relative",
+                mode === "edit"
+                  ? "flex-row items-center justify-between gap-4"
+                  : "flex-col gap-1.5",
+              )}
               {...field}
               isInvalid={fieldState.invalid}
             >
-              {mode === "edit" && <Label>Slug</Label>}
+              <Label className="text-xs font-medium text-[#a1a1a1]">
+                Workspace Slug
+              </Label>
               <Input
-                className={cn(mode === "create" && "w-full")}
+                className={cn("font-mono text-xs", mode === "create" && "w-full")}
                 variant="secondary"
-                placeholder="Slug"
+                placeholder="acme-engineering"
               />
-              <FieldError className={"absolute right-0 -bottom-5"}>
+              <FieldError className="mt-1 text-xs text-[var(--danger)]">
                 {fieldState.error?.message}
               </FieldError>
             </TextField>
@@ -129,14 +142,15 @@ const OrganizationForm = ({ mode, initialData, organizationId }: Props) => {
         />
         <Button
           isPending={isPending}
-          variant="outline"
+          variant={mode === "create" ? "primary" : "outline"}
           type="submit"
-          className="-mt-2 ml-auto"
+          fullWidth={mode === "create"}
+          className={cn(mode === "edit" && "ml-auto")}
         >
-          {({ isPending }) => (
+          {({ isPending: pending }) => (
             <>
-              {isPending ? <Spinner color="current" size="sm" /> : null}
-              {mode === "create" ? "Create" : "Update"}{" "}
+              {pending ? <Spinner color="current" size="sm" /> : null}
+              {mode === "create" ? "Create Workspace" : "Save Changes"}
             </>
           )}
         </Button>

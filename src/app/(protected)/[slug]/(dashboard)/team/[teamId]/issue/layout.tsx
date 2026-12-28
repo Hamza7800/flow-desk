@@ -29,7 +29,7 @@ export default function DetailsLayout({ children }: { children: ReactNode }) {
 
         <div
           className={cn(
-            "h-full border-l bg-[#101012] p-2 transition-all duration-300",
+            "h-full border-l border-[#1f1f1f] bg-[#0e0e0e] p-3 transition-all duration-300",
             open ? "w-80" : "w-0 p-0",
           )}
         >

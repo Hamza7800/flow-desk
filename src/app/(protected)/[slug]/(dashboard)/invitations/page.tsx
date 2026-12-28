@@ -1,4 +1,5 @@
 "use client";
+
 import { useUserInvitations } from "@/hooks/use-invitations";
 import { Card, Chip } from "@heroui/react";
 import { useParams, useRouter } from "next/navigation";
@@ -7,27 +8,8 @@ import RejectInvitation from "@/app/(protected)/[slug]/(dashboard)/_components/i
 import { LoadingState } from "@/components/loading-state";
 import { ErrorState } from "@/components/error-state";
 import { EmptyState } from "@/components/empty-state";
+import { Avatar } from "@/components/avatar";
 import { Mail, MailCheckIcon, Mails } from "lucide-react";
-
-const Avatar = ({ name, email }: { name?: string; email?: string }) => {
-  const letter = (name?.[0] || email?.[0] || "?").toUpperCase();
-  const colors = [
-    "bg-violet-600",
-    "bg-blue-600",
-    "bg-emerald-600",
-    "bg-rose-600",
-    "bg-amber-600",
-    "bg-cyan-600",
-  ];
-  const color = colors[(letter.charCodeAt(0) ?? 0) % colors.length];
-  return (
-    <div
-      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${color} text-sm font-semibold text-white`}
-    >
-      {letter}
-    </div>
-  );
-};
 
 const Page = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -71,51 +53,56 @@ const Page = () => {
 
   return (
     <div className="min-h-screen">
-      <div className="px-6 py-4">
+      <div className="border-b border-[#1f1f1f] px-6 py-4">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-base font-semibold text-white">Invitations</h1>
-            <p className="text-xs text-zinc-500">
+            <h1 className="text-base font-semibold tracking-[-0.02em] text-[#fafafa]">
+              Invitations
+            </h1>
+            <p className="mt-0.5 font-mono text-xs text-[#737373]">
               {invitations?.length} invite
               {invitations?.length !== 1 ? "s" : ""}
-              {/* {invitations?.name} */}
             </p>
           </div>
         </div>
       </div>
 
-      <div className="space-y-6 px-2">
-        <Card className="p-0">
-          <Card.Header className="p-4 pb-0">
+      <div className="space-y-6 p-4 sm:px-6">
+        <Card className="overflow-hidden rounded-[10px] border border-[#1f1f1f] bg-[#101010] p-0">
+          <Card.Header className="border-b border-[#1a1a1a] px-4 py-3">
             <div className="flex items-center gap-2">
-              <Mails size={15} className="text-zinc-400" />
-              <Card.Title className="text-sm font-medium text-white">
-                Invitations
+              <Mails size={14} className="text-[#8f8f8f]" />
+              <Card.Title className="text-sm font-medium text-[#ededed]">
+                Pending Invitations
               </Card.Title>
-              <Chip variant="secondary" size="sm" className="ml-auto text-xs">
+              <Chip
+                variant="secondary"
+                size="sm"
+                className="ml-auto font-mono text-xs"
+              >
                 {invitations?.length}
               </Chip>
             </div>
           </Card.Header>
 
-          <Card.Content className="pt-3">
-            <div className="mb-2 grid grid-cols-[1fr_auto_1fr] gap-4 px-3 text-[11px] font-medium tracking-wider text-zinc-600 uppercase">
+          <Card.Content className="p-0">
+            <div className="grid grid-cols-[1fr_auto_1fr] gap-4 border-b border-[#1a1a1a] bg-[#0c0c0c] px-4 py-2 font-mono text-[10px] font-medium tracking-wider text-[#666666] uppercase">
               <span>Member</span>
               <span>Role</span>
               <span></span>
             </div>
 
-            <div>
+            <div className="divide-y divide-[#1a1a1a]">
               {invitations?.map((invite) => (
                 <div
                   key={invite.id}
-                  className="group grid grid-cols-[1fr_auto_1fr] items-center gap-4 rounded-lg px-3 py-3 transition-colors hover:bg-zinc-800/30"
+                  className="group grid grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 py-3 transition-colors hover:bg-[#151515]"
                 >
                   <div className="flex min-w-0 items-center gap-3">
                     <Avatar name={""} email={invite.email} />
                     <div className="min-w-0">
-                      <p className="flex items-center gap-1 truncate text-xs text-zinc-500">
-                        <Mail size={10} />
+                      <p className="flex items-center gap-1.5 truncate text-xs text-[#c4c4c4]">
+                        <Mail size={11} className="text-[#737373]" />
                         {invite.email}
                       </p>
                     </div>
@@ -123,11 +110,9 @@ const Page = () => {
 
                   <Chip
                     variant="secondary"
-                    // color={roleColor(member.role) as any}
                     size="sm"
-                    className="gap-1 text-xs"
+                    className="gap-1 font-mono text-xs"
                   >
-                    {/* {roleIcon(member.role)} */}
                     {invite.role}
                   </Chip>
 

@@ -53,15 +53,17 @@ export const ConfirmModal = ({
         )}
         <AlertDialog.Backdrop className={animationStyles.backdrop}>
           <AlertDialog.Container className={animationStyles.container}>
-            <AlertDialog.Dialog className="sm:max-w-[420px]">
+            <AlertDialog.Dialog className="rounded-[12px] border border-[#242424] bg-[#111111] sm:max-w-[420px]">
               <AlertDialog.CloseTrigger />
 
               <AlertDialog.Header>
-                <AlertDialog.Heading>{title}</AlertDialog.Heading>
+                <AlertDialog.Heading className="tracking-[-0.02em] text-[#fafafa]">
+                  {title}
+                </AlertDialog.Heading>
               </AlertDialog.Header>
 
               <AlertDialog.Body>
-                <p className="text-sm text-slate-400">{description}</p>
+                <p className="text-sm text-[#a1a1a1]">{description}</p>
               </AlertDialog.Body>
 
               <AlertDialog.Footer>

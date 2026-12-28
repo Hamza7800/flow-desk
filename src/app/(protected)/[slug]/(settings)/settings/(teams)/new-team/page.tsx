@@ -6,16 +6,17 @@ const TeamFormPage = () => {
     <div className="flex h-full min-h-0 flex-col overflow-hidden">
       <main className="scrollbar-thin mx-auto min-h-0 w-full max-w-lg flex-1 overflow-y-auto pb-20">
         <div className="px-4 py-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-lg font-semibold text-white">New Team</h1>
-            </div>
-          </div>
+          <p className="font-mono text-[10px] tracking-wider text-[#666666] uppercase">
+            Teams
+          </p>
+          <h1 className="mt-1 text-lg font-semibold tracking-[-0.02em] text-[#fafafa]">
+            Create New Team
+          </h1>
         </div>
 
         <div className="px-2">
-          <Card className="p-0 px-2 pb-2">
-            <Card.Content className="pt-3">
+          <Card className="rounded-[10px] border border-[#222222] bg-[#111111] p-4">
+            <Card.Content className="p-0">
               <TeamForm mode="create" />
             </Card.Content>
           </Card>

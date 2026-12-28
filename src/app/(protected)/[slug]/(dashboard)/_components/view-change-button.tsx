@@ -24,8 +24,12 @@ const ViewChangeButton = ({
     <Button
       fullWidth
       onClick={() => setMode(mode)}
-      variant={active ? "danger" : "ghost"}
-      className="flex-col gap-0 py-8 transition-colors duration-150"
+      variant={active ? "secondary" : "ghost"}
+      className={`flex-col gap-1 rounded-[6px] border py-5 text-xs font-medium transition-colors duration-150 ${
+        active
+          ? "border-[#333333] bg-[#1c1c1c] text-[#fafafa]"
+          : "border-transparent text-[#8f8f8f] hover:bg-[#161616] hover:text-[#ededed]"
+      }`}
     >
       {icon}
       <span>{label}</span>

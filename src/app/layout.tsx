@@ -1,7 +1,7 @@
 import "@/styles/globals.css";
 
 import { type Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import Providers from "./providers";
 
 export const metadata: Metadata = {
@@ -11,9 +11,14 @@ export const metadata: Metadata = {
   icons: [{ rel: "icon", url: "/favicon.ico" }],
 };
 
-const inter = Inter({
+const geistSans = Geist({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-geist-sans",
+});
+
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-geist-mono",
 });
 
 export default function RootLayout({
@@ -23,14 +28,14 @@ export default function RootLayout({
     <html
       data-theme="dark"
       lang="en"
-      className={`dark h-full text-white ${inter.variable}`}
+      className={`dark h-full text-[#ededed] antialiased ${geistSans.variable} ${geistMono.variable}`}
     >
       <head>
         <meta name="apple-mobile-web-app-title" content="Flow Desk" />
       </head>
       <body
         cz-shortcut-listen="true"
-        className="flex h-full flex-col overflow-hidden"
+        className="flex h-full flex-col overflow-hidden bg-background text-foreground"
       >
         <Providers>{children}</Providers>
       </body>

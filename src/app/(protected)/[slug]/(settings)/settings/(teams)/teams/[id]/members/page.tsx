@@ -1,4 +1,5 @@
 "use client";
+
 import AddMembers from "@/app/(protected)/[slug]/(dashboard)/_components/teams/add-members";
 import { RemoveMemberFromTeam } from "@/app/(protected)/[slug]/(dashboard)/_components/teams/remove-member-from-team";
 import { Avatar } from "@/components/avatar";
@@ -23,7 +24,7 @@ const TeamMembers = () => {
   } = useTeamMembers(id);
   const { user } = useAuth();
   const { org } = useOrganizationContext();
-  // const { user } = useAuth();
+
   if (isPending) {
     return <LoadingState label="Loading Members" />;
   }
@@ -48,13 +49,15 @@ const TeamMembers = () => {
   return (
     <div className="flex h-full min-h-0 flex-col overflow-hidden">
       <main className="scrollbar-thin min-h-0 flex-1 overflow-y-auto pb-20">
-        <div className="px-6 py-4">
+        <div className="border-b border-[#1f1f1f] px-6 py-4">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-base font-semibold text-white">Members</h1>
-              <p className="text-xs text-zinc-500">
+              <h1 className="text-base font-semibold tracking-[-0.02em] text-[#fafafa]">
+                Members
+              </h1>
+              <p className="mt-0.5 font-mono text-xs text-[#737373]">
                 {membersInTeam?.length} member
-                {membersInTeam?.length !== 1 ? "s" : ""} in Team
+                {membersInTeam?.length !== 1 ? "s" : ""} in team
               </p>
             </div>
             <PermissionGate permission="canManageTeamMembers">
@@ -63,14 +66,17 @@ const TeamMembers = () => {
           </div>
         </div>
 
-        <div className="space-y-6 px-2">
-          <Card className="p-0" variant="transparent">
-            <Card.Content>
-              <div>
+        <div className="space-y-6 p-4 sm:px-6">
+          <Card
+            className="overflow-hidden rounded-[10px] border border-[#1f1f1f] bg-[#101010] p-0"
+            variant="transparent"
+          >
+            <Card.Content className="p-0">
+              <div className="divide-y divide-[#1a1a1a]">
                 {membersInTeam?.map((member) => (
                   <div
                     key={member.id}
-                    className="group grid grid-cols-[1fr_auto_1fr] items-center gap-4 rounded-lg px-3 py-3 transition-colors hover:bg-zinc-800/30"
+                    className="group grid grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 py-3 transition-colors hover:bg-[#151515]"
                   >
                     <div className="flex min-w-0 items-center gap-3">
                       <Avatar
@@ -78,15 +84,15 @@ const TeamMembers = () => {
                         email={member.user.email}
                       />
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-medium text-white">
+                        <p className="truncate text-sm font-medium text-[#fafafa]">
                           {member.user.name}
                           {member.userId === user?.id && (
-                            <span className="ml-1.5 text-[10px] font-normal text-zinc-500">
+                            <span className="ml-1.5 font-mono text-[10px] font-normal text-[#737373]">
                               (you)
                             </span>
                           )}
                         </p>
-                        <p className="flex items-center gap-1 truncate text-xs text-zinc-500">
+                        <p className="flex items-center gap-1 truncate text-xs text-[#737373]">
                           <Mail size={10} />
                           {member.user.email}
                         </p>
@@ -95,11 +101,9 @@ const TeamMembers = () => {
 
                     <Chip
                       variant="secondary"
-                      // color={roleColor(member.role) as any}
                       size="sm"
-                      className="gap-1 text-xs"
+                      className="gap-1 font-mono text-xs"
                     >
-                      {/* {roleIcon(member.role)} */}
                       {member.role}
                     </Chip>
 

@@ -24,23 +24,31 @@ export const EmptyState = ({
     <Card
       variant="transparent"
       className={cn(
-        "flex flex-1 flex-col items-center justify-center p-8 text-center duration-300",
+        "flex flex-1 flex-col items-center justify-center p-8 text-center duration-200",
         className,
       )}
     >
-      {/* Icon with a subtle glow/background */}
-      <div className="bg-surface-secondary text-muted mb-4 flex h-16 w-16 items-center justify-center rounded-full">
-        <Icon size={32} strokeWidth={1.5} />
+      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-[10px] border border-[#242424] bg-[#121212] text-[#8f8f8f]">
+        <Icon size={22} strokeWidth={1.5} />
       </div>
 
-      <h3 className="text-foreground text-xl font-semibold">{title}</h3>
+      <h3 className="text-base font-semibold tracking-[-0.02em] text-[#fafafa]">
+        {title}
+      </h3>
 
       {description && (
-        <p className="text-muted mt-2 max-w-sm text-sm">{description}</p>
+        <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-[#8f8f8f]">
+          {description}
+        </p>
       )}
 
       {action && (
-        <Button className="mt-2" variant="secondary" onPress={action.onClick}>
+        <Button
+          className="mt-4"
+          size="sm"
+          variant="outline"
+          onPress={action.onClick}
+        >
           {action.label}
         </Button>
       )}

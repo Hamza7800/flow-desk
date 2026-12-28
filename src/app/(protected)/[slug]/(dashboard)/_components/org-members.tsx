@@ -102,13 +102,15 @@ export default function OrgMembers() {
   return (
     <div className="flex h-full min-h-0 flex-1 flex-col overflow-hidden">
       <main className="scrollbar-thin min-h-0 flex-1 overflow-y-auto pb-20">
-        <div className="px-6 py-4">
+        <div className="border-b border-[#1f1f1f] px-6 py-4">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-base font-semibold text-white">Members</h1>
-              <p className="text-xs text-zinc-500">
+              <h1 className="text-base font-semibold tracking-[-0.02em] text-[#fafafa]">
+                Members
+              </h1>
+              <p className="mt-0.5 font-mono text-xs text-[#737373]">
                 {organization.members.length} member
-                {organization.members.length !== 1 ? "s" : ""} in{" "}
+                {organization.members.length !== 1 ? "s" : ""} ·{" "}
                 {organization.name}
               </p>
             </div>
@@ -125,14 +127,17 @@ export default function OrgMembers() {
           </div>
         </div>
 
-        <div className="space-y-6 px-2">
-          <Card className="p-0" variant="transparent">
-            <Card.Content>
-              <div>
+        <div className="space-y-6 p-4 sm:px-6">
+          <Card
+            className="overflow-hidden rounded-[10px] border border-[#1f1f1f] bg-[#101010] p-0"
+            variant="transparent"
+          >
+            <Card.Content className="p-0">
+              <div className="divide-y divide-[#1a1a1a]">
                 {organization.members.map((member) => (
                   <div
                     key={member.id}
-                    className="group grid grid-cols-[1fr_auto_1fr] items-center gap-4 rounded-lg px-3 py-3 transition-colors hover:bg-zinc-800/30"
+                    className="group grid grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 py-3 transition-colors hover:bg-[#151515]"
                   >
                     <div className="flex min-w-0 items-center gap-3">
                       <Avatar
@@ -235,22 +240,27 @@ const Invites = ({
     return null;
   }
   return (
-    <Card className="p-0" variant="transparent">
-      <Card.Header className="px-3">{heading} invites</Card.Header>
-      <Card.Content className="">
-        <div className="divide-y">
+    <Card
+      className="overflow-hidden rounded-[10px] border border-[#1f1f1f] bg-[#101010] p-0"
+      variant="transparent"
+    >
+      <Card.Header className="border-b border-[#1a1a1a] px-4 py-2.5 font-mono text-xs font-medium tracking-wider text-[#8f8f8f] uppercase">
+        {heading} invites
+      </Card.Header>
+      <Card.Content className="p-0">
+        <div className="divide-y divide-[#1a1a1a]">
           {invites.map((invite: any) => {
             const showCancel = canManageInvites && invite.status === "pending";
             return (
               <div
                 key={invite.id}
-                className="group grid grid-cols-[1fr_auto_auto_1fr] items-center gap-4 rounded-lg px-3 py-3 transition-colors hover:bg-zinc-800/30"
+                className="group grid grid-cols-[1fr_auto_auto_1fr] items-center gap-4 px-4 py-3 transition-colors hover:bg-[#151515]"
               >
                 <div className="flex min-w-0 items-center gap-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-dashed border-zinc-700 text-zinc-500">
-                    <Mail size={14} />
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-dashed border-[#2e2e2e] text-[#737373]">
+                    <Mail size={13} />
                   </div>
-                  <p className="truncate text-sm text-zinc-300">
+                  <p className="truncate text-sm text-[#d4d4d4]">
                     {invite.email}
                   </p>
                 </div>

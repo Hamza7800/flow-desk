@@ -31,7 +31,7 @@ const SettingsLayout = ({ children }: Props) => {
       }
     >
       <AppSidebar slug={slug} variant="inset" />
-      <SidebarInset className="flex h-screen flex-col overflow-hidden border bg-[#101012]">
+      <SidebarInset className="flex h-screen flex-col overflow-hidden border border-[#1f1f1f] bg-[#0c0c0c]">
         <div className="p-2">
           <SidebarTrigger />
         </div>

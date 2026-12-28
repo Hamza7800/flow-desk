@@ -4,7 +4,7 @@ import { useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { DetailsSidebarContent } from "@/app/(protected)/[slug]/(dashboard)/_components/details-sidebar";
 import { SiteHeader } from "@/components/site-header";
-import { Button, Chip, Separator } from "@heroui/react";
+import { Button, Chip } from "@heroui/react";
 import { SidebarIcon } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -30,21 +30,24 @@ export default function DetailsLayout({ children }: { children: ReactNode }) {
           <SidebarIcon />
         </Button>
       </SiteHeader>
-      <div className="shrink-0 gap-2">
-        <div className="flex items-center justify-between p-1">
-          <div className="flex">
+      <div className="shrink-0 border-b border-[#1f1f1f] bg-[#0b0b0b] px-4 py-1.5">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
             <Link
               href={`/${slug}/team/${teamId}/project/${projectId}/overview`}
             >
-              <Chip className="mr-2">Overview</Chip>
+              <Chip size="sm" className="cursor-pointer">
+                Overview
+              </Chip>
             </Link>
             <Link href={`/${slug}/team/${teamId}/project/${projectId}/issues`}>
-              <Chip>Issues</Chip>
+              <Chip size="sm" className="cursor-pointer">
+                Issues
+              </Chip>
             </Link>
           </div>
           <DisplayControls />
         </div>
-        <Separator />
       </div>
 
       <div className="flex min-h-0 flex-1">
@@ -54,7 +57,7 @@ export default function DetailsLayout({ children }: { children: ReactNode }) {
 
         <div
           className={cn(
-            "h-full border-l bg-[#101012] p-2 transition-all duration-300",
+            "h-full border-l border-[#1f1f1f] bg-[#0e0e0e] p-3 transition-all duration-300",
             open ? "w-80" : "w-0 p-0",
           )}
         >

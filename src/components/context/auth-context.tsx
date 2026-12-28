@@ -54,20 +54,22 @@ const AuthProvider = ({ children }: { children: ReactNode }) => {
   if (isError) {
     if (error.message.includes("Unauthorized")) {
       return (
-        <div className="flex h-screen items-center justify-center">
-          <Card className="mx-auto flex w-lg items-center justify-center">
-            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-red-100 text-red-600">
+        <div className="flex h-screen items-center justify-center bg-[#090909] p-4">
+          <Card className="mx-auto flex w-full max-w-md items-center justify-center rounded-[12px] border border-[#222222] bg-[#111111] p-7 text-center">
+            <div className="mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-[8px] border border-[var(--danger)]/25 bg-[var(--danger)]/10 font-mono text-sm font-semibold text-[var(--danger)]">
               !
             </div>
 
-            <h2 className="text-xl font-semibold">Unauthorized</h2>
+            <h2 className="text-lg font-semibold tracking-[-0.02em] text-[#fafafa]">
+              Unauthorized
+            </h2>
 
-            <p className="text-muted-foreground mt-2 text-sm">
-              Please login to continue to dashboard.
+            <p className="mt-1.5 text-sm text-[#8f8f8f]">
+              Please log in to continue to your workspace.
             </p>
 
-            <div className="mt-6 flex items-center justify-center gap-3">
-              <LinkButton href="" onClick={() => refetch()}>
+            <div className="mt-6 flex items-center justify-center gap-2.5">
+              <LinkButton variant="outline" href="" onClick={() => refetch()}>
                 Try Again
               </LinkButton>
 
@@ -79,21 +81,22 @@ const AuthProvider = ({ children }: { children: ReactNode }) => {
     }
 
     return (
-      <div className="flex min-h-screen items-center justify-center">
-        <div className="bg-card w-full max-w-md rounded-2xl border p-8 text-center shadow-sm">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-yellow-100 text-yellow-600">
+      <div className="flex min-h-screen items-center justify-center bg-[#090909] p-4">
+        <div className="w-full max-w-md rounded-[12px] border border-[#222222] bg-[#111111] p-7 text-center">
+          <div className="mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-[8px] border border-[var(--warning)]/25 bg-[var(--warning)]/10 font-mono text-sm font-semibold text-[var(--warning)]">
             !
           </div>
 
-          <h2 className="text-xl font-semibold">Something went wrong</h2>
+          <h2 className="text-lg font-semibold tracking-[-0.02em] text-[#fafafa]">
+            Something went wrong
+          </h2>
 
-          <p className="text-muted-foreground mt-2 text-sm">
-            We couldn't verify your session. Please try again.
+          <p className="mt-1.5 text-sm text-[#8f8f8f]">
+            We couldn&apos;t verify your session. Please try again.
           </p>
-          {/* <p className="text-muted-foreground mt-2 text-sm">{error.message}</p> */}
 
-          <div className="mt-6 flex justify-center gap-3">
-            <LinkButton href="" onClick={() => refetch()}>
+          <div className="mt-6 flex justify-center gap-2.5">
+            <LinkButton variant="outline" href="" onClick={() => refetch()}>
               Retry
             </LinkButton>
 

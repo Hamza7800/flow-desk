@@ -58,7 +58,7 @@ export default async function SlugLayout({ children, params }: Props) {
       }
     >
       <AppSidebar slug={slug} variant="inset" />
-      <SidebarInset className="overflow-hidden border bg-[#101012]">
+      <SidebarInset className="overflow-hidden border border-[#1f1f1f] bg-[#0c0c0c]">
         <div className="@container/main flex h-full min-h-0 flex-1 flex-col">
           {children}
         </div>

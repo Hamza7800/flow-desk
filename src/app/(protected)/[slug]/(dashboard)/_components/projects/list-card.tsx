@@ -24,12 +24,11 @@ const ListCard = ({
 
   if (isPlaceholder) {
     return (
-      <Card className="group ring-surface-secondary hover:bg-surface max-h-14 min-h-14 w-fit flex-row items-center rounded bg-[#101012] px-2 ring-1">
+      <Card className="group max-h-12 min-h-12 w-fit flex-row items-center rounded-[6px] border border-[#2a2a2a] bg-[#141414] px-3">
         <div className="grid grid-cols-2 gap-6">
-          {/* <span className="w-[130px] shrink-0 text-sm text-white/70">
-            {project.identifier}
-          </span> */}
-          <span className="shrink-0 truncate text-sm">{project.name}</span>
+          <span className="shrink-0 truncate text-[13px] font-medium text-[#ededed]">
+            {project.name}
+          </span>
         </div>
       </Card>
     );
@@ -39,13 +38,12 @@ const ListCard = ({
       onClick={() =>
         router.push(`/${slug}/team/${teamId}/project/${project.id}/overview`)
       }
-      className="group hover:bg-surface max-h-14 min-h-14 flex-row items-center rounded bg-[#101012] px-2"
+      className="group max-h-12 min-h-12 flex-row items-center rounded-none border-b border-[#191919] bg-[#0c0c0c] px-3 transition-colors hover:bg-[#141414]"
     >
       <div className="grid grid-cols-2 gap-6">
-        {/* <span className="w-[50px] shrink-0 text-sm text-white/70">
-          {project.identifier}
-        </span> */}
-        <span className="shrink-0 truncate text-sm">{project.name}</span>
+        <span className="shrink-0 truncate text-[13px] font-medium text-[#ededed]">
+          {project.name}
+        </span>
       </div>
 
       <div className="ml-auto flex items-center justify-end gap-3">
@@ -99,7 +97,7 @@ const ListCard = ({
 
         {displayProperties.showCreatedAt && (
           <div>
-            <span className="opacity-60">
+            <span className="font-mono text-xs text-[#737373]">
               {format(new Date(project.createdAt), "MMM d")}
             </span>
           </div>
@@ -107,7 +105,7 @@ const ListCard = ({
 
         {displayProperties.showUpdatedAt && (
           <div>
-            <span className="opacity-60">
+            <span className="font-mono text-xs text-[#737373]">
               {format(new Date(project.updatedAt), "MMM d")}
             </span>
           </div>

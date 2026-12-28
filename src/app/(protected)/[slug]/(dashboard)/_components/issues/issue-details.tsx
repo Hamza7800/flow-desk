@@ -81,8 +81,10 @@ const IssueDetails = ({
         }
         schema={issueSchema.shape.description}
       />
-      <Separator className="my-2" />
-      <h2>Activity</h2>
+      <Separator className="my-4 bg-[#1f1f1f]" />
+      <h2 className="font-mono text-xs font-medium tracking-wider text-[#8f8f8f] uppercase">
+        Activity
+      </h2>
       <IssueActivities activities={issue.activities} />
     </div>
   );

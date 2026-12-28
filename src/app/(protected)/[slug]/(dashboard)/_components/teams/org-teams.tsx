@@ -2,6 +2,7 @@
 
 import { useOrganizationContext } from "@/components/context/organization-client-context";
 import { ErrorState } from "@/components/error-state";
+import { LoadingState } from "@/components/loading-state";
 import { useCurrentMemberRole } from "@/hooks/use-member-role";
 import { useOrgTeams } from "@/hooks/use-teams";
 import type { TeamsType } from "@/server-actions/teams";
@@ -33,7 +34,7 @@ const OrgTeams = ({ initialData }: { initialData: TeamsType["data"] }) => {
   }
 
   if (isPending) {
-    return null;
+    return <LoadingState variant="list" />;
   }
 
   if (userRole === "member") {
@@ -50,46 +51,43 @@ const OrgTeams = ({ initialData }: { initialData: TeamsType["data"] }) => {
   return (
     <div className="flex h-full min-h-0 flex-col overflow-hidden">
       <main className="scrollbar-thin min-h-0 flex-1 overflow-y-auto pb-20">
-        <div className="px-6 py-4">
+        <div className="border-b border-[#1f1f1f] px-6 py-4">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-base font-semibold text-white">Teams</h1>
-              <p className="text-xs text-zinc-500">
+              <h1 className="text-base font-semibold tracking-[-0.02em] text-[#fafafa]">
+                Teams
+              </h1>
+              <p className="mt-0.5 font-mono text-xs text-[#737373]">
                 {teams?.length} team
                 {teams?.length !== 1 ? "s" : ""}
               </p>
             </div>
-            {/* <PermissionGate permission="canInviteMembers">
-              <Button
-                variant="outline"
-                size="sm"
-                onPress={() => setIsInviteModalOpen(true)}
-              >
-                <UserPlus size={14} className="mr-1" />
-                Invite
-              </Button>
-            </PermissionGate> */}
           </div>
         </div>
 
-        <div className="px-2">
-          {teams?.map((team) => (
-            <Card
-              variant="transparent"
-              onClick={() =>
-                router.push(`/${org?.slug}/settings/teams/${team.id}`)
-              }
-              key={team.id}
-              className="group items-center gap-4 rounded-lg px-3 py-3 transition-colors hover:bg-zinc-800/30"
-            >
-              <div className="flex w-full items-center justify-between">
-                <p className="flex items-center gap-2 truncate text-sm font-medium text-white">
-                  <Box /> {team?.name}
-                </p>
-                <ArrowRight />
-              </div>
-            </Card>
-          ))}
+        <div className="p-4 sm:px-6">
+          <div className="divide-y divide-[#1a1a1a] overflow-hidden rounded-[10px] border border-[#1f1f1f] bg-[#101010]">
+            {teams?.map((team) => (
+              <Card
+                variant="transparent"
+                onClick={() =>
+                  router.push(`/${org?.slug}/settings/teams/${team.id}`)
+                }
+                key={team.id}
+                className="group cursor-pointer items-center gap-4 rounded-none px-4 py-3.5 transition-colors hover:bg-[#161616]"
+              >
+                <div className="flex w-full items-center justify-between">
+                  <p className="flex items-center gap-2.5 truncate text-sm font-medium text-[#ededed]">
+                    <Box size={15} className="text-[#8f8f8f]" /> {team?.name}
+                  </p>
+                  <ArrowRight
+                    size={15}
+                    className="text-[#666666] transition-colors group-hover:text-[#ededed]"
+                  />
+                </div>
+              </Card>
+            ))}
+          </div>
         </div>
       </main>
     </div>

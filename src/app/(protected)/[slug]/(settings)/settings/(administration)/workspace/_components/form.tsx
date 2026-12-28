@@ -21,7 +21,7 @@ const Form = () => {
   } = useOrganization(slug);
 
   if (isPending) {
-    return <LoadingState />;
+    return <LoadingState variant="form" />;
   }
 
   if (isError) {

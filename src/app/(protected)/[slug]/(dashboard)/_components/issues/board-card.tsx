@@ -30,19 +30,18 @@ const BoardCard = ({
       onClick={() =>
         router.push(`/${slug}/team/${issue.teamId}/issue/${issue.id}`)
       }
-      className="gap-1 rounded-lg bg-[#17181b] p-1 px-2"
-      // variant="secondary"
+      className="gap-1.5 rounded-[6px] border border-[#222222] bg-[#141414] p-2.5 transition-colors hover:border-[#333333] hover:bg-[#181818]"
     >
       <div className="flex items-center justify-between">
-        <p className="text-xs text-gray-500">{issue.identifier}</p>
-        <div className="flex gap-1">
-          <div className="flex items-center justify-between">
-            {issue.priority === "high" && (
-              <span className="rounded border border-yellow-500/30 bg-yellow-500/20 px-2 py-0.5 text-xs font-semibold text-yellow-400">
-                HP
-              </span>
-            )}
-          </div>{" "}
+        <p className="font-mono text-[11px] text-[#737373]">
+          {issue.identifier}
+        </p>
+        <div className="flex items-center gap-1">
+          {issue.priority === "high" && (
+            <span className="rounded-[4px] border border-[#2c2c2c] bg-[#1c1c1c] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#c4c4c4]">
+              HIGH
+            </span>
+          )}
           {displayProperties.showAssignee && (
             <AssigneeSelect
               value={issue.assignees?.map((a) => a.userId) ?? []}
@@ -61,7 +60,9 @@ const BoardCard = ({
       </div>
       {/* Header with icon and priority */}
 
-      <h3 className="text-sm font-medium text-white">{issue.title}</h3>
+      <h3 className="text-[13px] leading-snug font-medium text-[#ededed]">
+        {issue.title}
+      </h3>
 
       <div className="flex">
         {displayProperties.showPriority && (
@@ -125,19 +126,15 @@ const BoardCard = ({
             )} */}
       </div>
 
-      <div className="flex gap-3">
+      <div className="flex gap-3 font-mono text-[11px] text-[#666666]">
         {displayProperties.showCreatedAt && (
           <div>
-            <span className="text-xs">
-              Created {format(new Date(issue.createdAt), "MMM d")}
-            </span>
+            <span>Created {format(new Date(issue.createdAt), "MMM d")}</span>
           </div>
         )}
         {displayProperties.showUpdatedAt && (
           <div>
-            <span className="text-xs">
-              Updated {format(new Date(issue.updatedAt), "MMM d")}
-            </span>
+            <span>Updated {format(new Date(issue.updatedAt), "MMM d")}</span>
           </div>
         )}
       </div>

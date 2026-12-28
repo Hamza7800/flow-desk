@@ -7,21 +7,22 @@ const Page = () => {
     <div className="flex h-full min-h-0 flex-col overflow-hidden">
       <main className="scrollbar-thin mx-auto min-h-0 w-full max-w-lg flex-1 overflow-y-auto pb-20">
         <div className="px-4 py-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-lg font-semibold text-white">Workspace</h1>
-            </div>
-          </div>
+          <p className="font-mono text-[10px] tracking-wider text-[#666666] uppercase">
+            Administration
+          </p>
+          <h1 className="mt-1 text-lg font-semibold tracking-[-0.02em] text-[#fafafa]">
+            Workspace Settings
+          </h1>
         </div>
 
-        <div className="px-2">
-          <Card className="p-0 px-2">
-            <Card.Content className="pt-3">
+        <div className="space-y-4 px-2">
+          <Card className="rounded-[10px] border border-[#222222] bg-[#111111] p-4">
+            <Card.Content className="p-0">
               <Form />
             </Card.Content>
           </Card>
-          <Card className="mt-3 p-0 px-2">
-            <Card.Content className="">
+          <Card className="rounded-[10px] border border-[#222222] bg-[#111111] p-2">
+            <Card.Content className="p-0">
               <DeleteWorkspaceCard />
             </Card.Content>
           </Card>
